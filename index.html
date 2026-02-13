@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine 💘</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      width: 360px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 30px;
+      color: #ff4d6d;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+    }
+
+    #message {
+      font-family: 'Pacifico', cursive; /* 👈 sirf end msg ka font */
+      font-size: 22px;
+      color: #ff4d6d;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1 id="question">😳 Ahem Ahem…<br>Will you be my Valentine? 💘</h1>
+
+    <button id="yes">Haan ❤️</button>
+    <button id="no">Nahi 💔</button>
+
+    <div id="message">
+      YAYYYYY 🥳💖<br><br>
+      Mujhe toh pehle hee pata tha aap mana nhi karte😎<br>
+      Love you sooo much meri cutie 😭❤️
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const question = document.getElementById("question");
+
+    let noTexts = [
+      "Sach mein nahi? 😶",
+      "Ek baar phir se socho 🥲",
+      "Acche se socho na 🥺",
+      "Itna bhi kya gussa 😭",
+      "Aakhri baar… maan jao na 🙇🏻",
+      "Jaao mujhe nahi sunna 🤫",
+      "HAAN DABAO!!!! 😤"
+    ];
+
+    let count = 0;
+
+    noBtn.addEventListener("click", () => {
+      if (count < noTexts.length) {
+        noBtn.innerText = noTexts[count];
+        count++;
+      }
+
+      let currentSize = parseFloat(
+        window.getComputedStyle(yesBtn).fontSize
+      );
+      yesBtn.style.fontSize = (currentSize + 6) + "px";
+      yesBtn.style.padding = "22px 45px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      // hide question + buttons
+      question.style.display = "none";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+
+      // show message
+      message.style.display = "block";
+
+      // confetti 🎉
+      confetti({
+        particleCount: 220,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+    });
+  </script>
+
+</body>
+</html>
